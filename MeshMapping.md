@@ -17,12 +17,15 @@ TODO: image
 
 
 
+
+
 ## List of Helpful Open-Source Software
 
 
 ### PCL SLAM
 
-A lot. 
+
+A lot. Let's just name a few.
 
 
 | Name | Link | MeshNav-proved? |
