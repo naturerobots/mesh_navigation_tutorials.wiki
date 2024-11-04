@@ -11,17 +11,12 @@ There are exceptions, for example voxel-based SLAM often operate on voxel-repres
 Then we still consider it as voxel-based SLAM and handle the mesh output as if it was before converted from a voxel-based representation to a mesh. 
 So Warpsense, for example, is a voxel-based SLAM *and* also a mesh conversion tool.
 
-Then the following procedures are possible to obtain a mesh from your environment:
 
-TODO: image
+Then the following procedures are possible to obtain a mesh from your environment using different SLAM approaches:
 
-
-
+![Meshing](media/mesh_mapping_slam.png)
 
 
-| Point Cloud  | Triangle Mesh | Optimized Mesh |
-|:----:|:----:|:----:|
-![PCL](media/pcl.png) | ![Mesh](media/mesh.png) | ![MeshOpti](media/mesh_opti.png) |
 
 
 ## List of Helpful Open-Source Software
@@ -72,4 +67,59 @@ It is also possible to convert certain data structures to others. Here a list:
     - Some scripts: https://github.com/naturerobots/open3d_scripts
 - https://www.meshlab.net/
 
+
+
+#### LVR2
+
+The [lvr2](https://github.com/uos/lvr2) project has a tool to reconstruct meshes from unordered point clouds:
+
+```console
+./bin/lvr2_reconstruct input_pcl.ply
+```
+
+It uses the Marching Cubes algorithm to reconstruct a mesh from the `input_pcl.ply` and writes the resulting mesh to `triangle_mesh.ply`.
+
+The results look like this:
+
+| Point Cloud  | Triangle Mesh  |
+|:----:|:----:|
+![PCL](media/pcl.png) | ![Mesh](media/mesh.png) | ![MeshOpti](media/mesh_opti.png) |
+
+The `lvr2_reconstruct` executable has many useful parameters that can be adjusted for different point cloud sizes or resultions or environments. The can be printed as follows:
+
+```console
+./bin/lvr2_reconstruct --help
+```
+
+Some important parameters are:
+
+|  Parameter  |  Description  |
+|:-------|:---|
+| `-v 0.2`   |  Voxelsize for the Marching Cubes algorithm. Has to be set to the smallest possible triangle resolution you want to have. |
+| `--kn 5` | Number of nearest neighbors used for PCL normal computation. This depends on the PCL density and other environmental factors. |
+| `--ki 10` | Number of nearest neighbors used to interpolate the normals |
+| `--kd 10` | Number of nearest neighbors of each voxel corner to compute the signed distance values. |
+
+There are much more parameters that influence the way lvr2 is reconstructing surfaces from point clouds. My advise is to just test them and see what changes.
+
+## Optimization
+
+After we generated a mesh using SLAM approaches, it often has a high resultion; normally exactly as high as the internal voxel representation.
+However, we can reduce the number of faces at planar regions while still describing the environment accurately. 
+This can be done using tools from various mesh editing software such as [Blender](https://www.blender.org/) or [meshlab](https://www.meshlab.net/).
+
+Or you can use the `lvr2_mesh_reduce` tool from the [lvr2](https://github.com/uos/lvr2) project as follows:
+
+```console
+./bin/lvr2_mesh_reduce input_mesh.ply -r 0.6
+```
+
+It reduces the number of faces by a ratio of 0.6 and writes the results to `reduced_mesh.ply`, which would look as follows:
+
+| Triangle Mesh | Optimized Mesh |
+|:----:|:----:|
+| ![Mesh](media/mesh.png) | ![MeshOpti](media/mesh_opti.png) |
+
+
+*Warning*: For malformed meshes this tool will result in an PanicException. It's on our list of things that needed to be fixed. If you find a solution to that problem, please contact us.
 
