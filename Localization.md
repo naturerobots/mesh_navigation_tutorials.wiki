@@ -18,12 +18,16 @@ It assumes that the robot pose is roughly known in advance.
 
 ### PCLs
 
-If the original PCL is still available and is in the same reference frame as the mesh, it can be used for localization instead.
-For localization on prior PCL maps, there is some software existing:
+You can use a PCL map that is accurately aligned to the mesh as alternative map representation to do localization. The PCL typically comes from:
+- Sampling the mesh, using tools like [CloudCompare](https://www.danielgm.net/cc/)
+- Using the PCL from a PCL SLAM approach before it was converted to a mesh
+
+Here is a list of some software packages for localization on such prior PCL maps:
 
 | Name | Code |
 |:----:|:----:|
 | mcl_3dl |  https://github.com/at-wat/mcl_3dl  |
+
 
 In addition, many of the recently developed PCL SLAM packages have a localization-only mode that can be used to compute the required localization.
 
