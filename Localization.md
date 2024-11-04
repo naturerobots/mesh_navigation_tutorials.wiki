@@ -9,10 +9,10 @@ In 3D it requires carefully desgined software or special hardware to run online 
 Therefore implementations of 3D MCL are rarely seen right now.
 
 However, other computationally more lightweight approaches exist.
-For example, tracking in meshes using MICP-L.
+For example, pose tracking in meshes using [MICP-L](https://github.com/uos/rmcl).
 It assumes that the robot pose is roughly known in advance.
 
-TODO: Show MICP-L teaser
+[![Teaser](media/micp.gif)](http://www.youtube.com/watch?v=G-Z5K0bPFFU)
 
 ## Localization in other maps
 

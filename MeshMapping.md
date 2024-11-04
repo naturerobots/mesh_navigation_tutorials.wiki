@@ -19,6 +19,11 @@ TODO: image
 
 
 
+| Point Cloud  | Triangle Mesh | Optimized Mesh |
+|:----:|:----:|:----:|
+![PCL](media/pcl.png) | ![Mesh](media/mesh.png) | ![MeshOpti](media/mesh_opti.png) |
+
+
 ## List of Helpful Open-Source Software
 
 
@@ -37,14 +42,14 @@ The resulting PCL can be used to generate a mesh. See conversion tools.
 ### Voxel-based SLAM
 
 | Name | Link | MeshNav-proved? |
-|:----:|:----:|:----:|
+|:----|:----|:----|
 | voxblox | https://github.com/ethz-asl/voxblox | unknown | 
 | nvblox | https://github.com/nvidia-isaac/nvblox | unknown |
 
 ### Mesh SLAM
 
 | Name | Link | MeshNav-proved? |
-|:----:|:----:|:--------:|
+|:----|:----|:--------|
 | Kinect Fusion | https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ismar2011.pdf | unknown |
 | PUMA | https://github.com/PRBonn/puma | unknown. unconnected mesh? |
 | SLAMesh | https://github.com/lab-sun/SLAMesh | unknown |
@@ -54,7 +59,7 @@ The resulting PCL can be used to generate a mesh. See conversion tools.
 ### Other SLAM
 
 | Name | Link | MeshNav-proved? |
-|:----:|:----:|:--------:|
+|:----|:----|:--------|
 | PIN SLAM | https://github.com/PRBonn/PIN_SLAM | unknown. In first test, mesh was corrupted so I couldn't traverse with the lvr2 half-edge mesh. |
 
 ### Conversion Tools
