@@ -16,17 +16,26 @@ It assumes that the robot pose is roughly known in advance.
 
 ## Localization in other maps
 
+### PCLs
+
 If the original PCL is still available and is in the same reference frame as the mesh, it can be used for localization instead.
 For localization on prior PCL maps, there is some software existing:
 
 | Name | Code |
 |:----:|:----:|
 | mcl_3dl |  https://github.com/at-wat/mcl_3dl  |
-|         |  |
 
 In addition, many of the recently developed PCL SLAM packages have a localization-only mode that can be used to compute the required localization.
 
 But beware: Using this approach for large-scale maps could cause your RAM to suffer.
+
+### Voxel-based
+
+If a voxel-based representation is still available you can use one of the following map-based localization approaches:
+
+| Name | Code |
+|:----:|:----:|
+| TSDF MCL | https://github.com/uos/tsdf_localization  |
 
 ## Localization using GPS
 
