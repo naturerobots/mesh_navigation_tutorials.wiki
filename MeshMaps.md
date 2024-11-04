@@ -21,7 +21,7 @@ For this guide we reduce the choice to three potential data structures: point cl
 In the following guide we create simple but realistic examples to show how mapping is done using those three representations.
 We start by creating the following world which resembles a cross-section of a hill next to a valley.
 
-TODO: image
+![Alps](media/alps.png)
 
 We call this world "Alps-world". Now we make a little mind game for finding a memory-friendly data structure: Represent the environment by 7 primitives.
 A primitive of a 
@@ -33,24 +33,26 @@ A primitive of a
 
 Representing the Alps-world's surface by a point cloud using 7 primitives, i.e. points, could result in the following map:
 
-TODO: image
+
+![AlpsPcl](media/alps_pcl.png)
+
 
 This representation is the most raw form of building a map from range sensor data coming from range sensors, e.g. from a LiDAR, as every point can be an unchanged range measurement.
 It doesn't contain any interpolation error in between those points, since we are not interpolating inside the map itself.
 
 However, for navigation the problem is that we don't know what is between those points.
-For example this world:
+For example there can be another world represented by the same point cloud map:
 
-TODO: image
-
-can be represented by the same point-cloud map.
+| Alps 1 | Alps 2 |
+|:--:|:--:|
+| ![AlpsPcl](media/alps_pcl.png) | ![AlpsPcl](media/alps_pcl_2.png) |
 
 
 ### Voxel-based
 
 Representing the Alps world's surface by a voxel-based map using 7 primitives, i.e. squares, could result in the following map:
 
-TODO: image
+![AlpsVoxel](media/alps_voxel.png)
 
 In contrast to the point cloud map you see there are no gaps anymore; this representation describes the surface completely.
 It also means we cannot generate many other worlds anymore that would result in the same map.
@@ -65,8 +67,7 @@ If not beeing careful enough, this would be interpolated by a 10cm voxel.
 
 Representing the Alps world's surface by a triangle mesh using 7 primitives, i.e. lines, could result in the following map:
 
-
-TODO: image
+![AlpsMesh](media/alps_mesh.png)
 
 Before giving any explanations: Which of the presented representation would you chose?
 
