@@ -17,8 +17,6 @@ Then the following procedures are possible to obtain a mesh from your environmen
 ![Meshing](media/mesh_mapping_slam.png)
 
 
-
-
 ## List of Helpful Open-Source Software
 
 
