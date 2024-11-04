@@ -16,10 +16,15 @@ It assumes that the robot pose is roughly known in advance.
 
 ## Localization in other maps
 
-If the original PCL is still available and is in the same reference frame as the mesh, it can be used for localization instead. 
+If the original PCL is still available and is in the same reference frame as the mesh, it can be used for localization instead.
 For localization on prior PCL maps, there is some software existing:
 
-TODO: list of software
+| Name | Code |
+|:----:|:----:|
+| mcl_3dl |  https://github.com/at-wat/mcl_3dl  |
+|         |  |
+
+In addition, many of the recently developed PCL SLAM packages have a localization-only mode that can be used to compute the required localization.
 
 But beware: Using this approach for large-scale maps could cause your RAM to suffer.
 
