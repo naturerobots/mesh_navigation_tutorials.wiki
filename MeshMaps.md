@@ -69,6 +69,8 @@ Representing the Alps world's surface by a triangle mesh using 7 primitives, i.e
 
 ![AlpsMesh](media/alps_mesh.png)
 
+(Red: Vertices, Black: Triangles)
+
 Before giving any explanations: Which of the presented representation would you chose?
 
 In contrast to PCLs, and same as voxel-based maps we can describe the surface completely.
@@ -90,7 +92,7 @@ Using triangle meshes on the other hand, we can describe planar regions by only 
 But we can also describe certain objects in greater detail.
 
 
-## Taversing Properties
+## Traversal Properties
 
 You can traverse PCLs with some effort.
 Let's say we want to compute the curvature at a point based on its k-nearest neighbors.
