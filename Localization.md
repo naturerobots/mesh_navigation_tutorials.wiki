@@ -27,6 +27,7 @@ Here is a list of some software packages for localization on such prior PCL maps
 | Name | Code |
 |:----:|:----:|
 | mcl_3dl |  https://github.com/at-wat/mcl_3dl  |
+| lidar_localization_ros2 | https://github.com/rsasaki0109/lidar_localization_ros2 |
 
 
 In addition, many of the recently developed PCL SLAM packages have a localization-only mode that can be used to compute the required localization.
