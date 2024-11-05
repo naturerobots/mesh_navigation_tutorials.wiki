@@ -23,7 +23,7 @@ We start by creating the following world which resembles a cross-section of a hi
 
 ![Alps](media/alps.png)
 
-We call this world "Alps-world". Now we make a little mind game for finding a memory-friendly data structure: Represent the environment by 7 primitives.
+We call this world "Alps-world". Now we make a little mind game for finding a memory-friendly data structure: Represent the surface by 7 primitives.
 A primitive of a 
 - point cloud is simply a point.
 - voxel-based map is a voxel or in 2D a square.
