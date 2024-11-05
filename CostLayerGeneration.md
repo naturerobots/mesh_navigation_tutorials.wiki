@@ -30,23 +30,18 @@ Initially such a H5 has to be pre-generated from a standard mesh file. We use th
 ./lvr2_hdf5_mesh_tool -i my_mesh_map.ply -o my_layered_mesh_map.h5
 ```
 
-this file converts a standard mesh format into a HDF5 file and additionally pre-computes some of the implemented cost layers of the mesh navigation package. The contents of the generated `my_layered_mesh_map.h5` can also be inspected by using e.g. HDFCompass:
+this file converts a standard mesh format into a HDF5 file and additionally pre-computes some of the implemented cost layers of the mesh navigation package. The contents of the generated `my_layered_mesh_map.h5` can also be inspected by using e.g. `HDFCompass`:
 
+```console
+HDFCompass my_layered_mesh_map.h5
 ```
 
-```
+Browsing to `mesh -> channels` gives the following list of channels that are available at the mesh:
+
+![HDFCompass](./media/my_layered_mesh_map.png)
 
 
-
-There are also tools such as HDFCompass which you can use to visualize the structure of an already existing H5 file. BTW, the structure looks very similar to a standard file-directory. To convert a standard mesh format (such as PLY) to H5 you can use the `lvr2_hdf5_mesh_tool` from [lvr2](https://github.com/uos/lvr2).
-
-
-
-
-
-
-
-
+Some of those channels are related to the mesh geometry, such as `vertices` or `face_indices`. Some of them are related to certain cost layers such as `roughness` or `border`.
 
 
 ## Note on Potential Changes
