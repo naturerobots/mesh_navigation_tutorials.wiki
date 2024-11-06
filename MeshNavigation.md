@@ -222,6 +222,48 @@ This matters e.g. for the inflation layer as it inflates all the layers that a l
 Below `layers` is a list of cost-layer parameter maps.
 You can find an explanation on the specific parameters for each cost layer in their documentation.
 
-## 
 
-TODO
+
+## Tutorials
+
+To quickly get a feeling what these parameters are doing and how changing them influences the robots behavior we recommend to start the examples from the [`mesh_navigation_tutorials`](https://github.com/naturerobots/mesh_navigation_tutorials).
+
+
+```console
+ros2 launch mesh_navigation_tutorials mesh_navigation_tutorial_launch.py world_name:=floor_is_lava
+```
+
+You change `floor_is_lava` by any world name that is available with this repository (see all by calling launch file with `--show-args`). Those are: 
+
+| Name | World | Default Map | Description |
+|------|-------|-----|-------------|
+| tray | ![tray_world](media/tray_world.png) | ![tray_map](media/tray_map.png)| This world is a rectangular area with a wall around the perimeter. |
+| floor_is_lava | ![floor_is_lava_world](media/floor_is_lava_world.png) | ![floor_is_lava_map](media/floor_is_lava_map.png)| This world contains a square area with with two pits and a connecting section at a slightly higher elevation.
+| parking_garage | ![parking_garage_world](media/parking_garage_world.png) | ![parking_garage_map](media/parking_garage_map.png)| This world represents a parking garage with multiple floors connected by ramps. |
+
+When running a simulated world, you can save some resources by not running the gazebo GUI: Add the `start_gazebo_gui:=False` launch argument.
+
+A RViz window opens showing a mesh map.
+This map is being used for navigation.
+
+In order to make the robot move, find the "Mesh Goal" tool at the top.
+With it, you can click on any part of the mesh.
+Click and hold to set a goal pose.
+The MbfGoalActions rviz plugin contains a very tiny state machine that performs the following actions:
+* subscribe to that goal pose
+* get a path to that pose
+* execute that path
+
+
+### Dynamic Reconfigure
+
+*Warning*: This is untested but should work. (Or should work eventually)  
+
+Most of the parameters can be changed at run time to fine tune certain cost-layer's parameters at runtime. Call
+
+```console
+ros2 run rqt_reconfigure rqt_reconfigure
+```
+
+An rqt window will open in which you can change parameters of different parts of the mesh navigation.
+
