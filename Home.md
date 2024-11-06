@@ -38,8 +38,7 @@ Guides:
 4. [Mesh Navigation](./MeshNavigation)
 
 
-Tutorials:
-1. Let a 
+
 
 
 ## Mesh Navigation for Developer
