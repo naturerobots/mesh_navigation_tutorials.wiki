@@ -36,16 +36,25 @@ this file converts a standard mesh format into a HDF5 file and additionally pre-
 HDFCompass my_layered_mesh_map.h5
 ```
 
+Opens the following window:
+
+![HDFCompass](./media/hdfcompass1.png)
+
 Browsing to `mesh -> channels` gives the following list of channels that are available at the mesh:
 
-![HDFCompass](./media/my_layered_mesh_map.png)
+![HDFCompass](./media/hdfcompass2.png)
 
 
-Some of those channels are related to the mesh geometry, such as `vertices` or `face_indices`. Some of them are related to certain cost layers such as `roughness` or `border`.
+Some of those channels are related to the mesh geometry such as `vertices` or `face_indices`. Some of them are related to certain cost layers such as `roughness` or `border`.
+
+## Use HDF5
+
+The next step is to integrate this pre-computed layered mesh map into mesh navigation: [Link](./MeshNavigation).
+
 
 
 ## Note on Potential Changes
 
-The procedure explained in this document will be changed in the near future to make it much more simpler and more intuitive to generate and use meshes and cost layers.
+The procedure explained in this document will be changed in the near future to make it much simpler and more intuitive to generate and use meshes and cost layers.
 
 
