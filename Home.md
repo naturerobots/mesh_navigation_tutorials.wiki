@@ -36,7 +36,7 @@ Guides:
 2. [Cost Layers Generation](./CostLayerGeneration)
 3. [Localization](./Localization)
 4. [Mesh Navigation](./MeshNavigation)
-5. [Deliberation](./Deliberation.md)
+5. [Deliberation](./Deliberation)
 
 
 ## Mesh Navigation for Developer
