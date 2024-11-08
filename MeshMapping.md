@@ -1,10 +1,11 @@
 # Mesh Mapping
 
 There are many different strategies to mesh your environment.
-Some of them consist of multiple steps, which give a greater control about intermediate results, some of them generate meshes directly, which makes it faster but also harder to figure out potential flaws.
+Some of them consist of multiple steps, which gives a greater control about intermediate results.
+Others generate meshes directly, which makes it faster, but also harder to figure out potential flaws.
 
 Most of those strategies consist of a simultaneous localization and mapping (SLAM) software somewhere in the chain.
-For simplicity we distinguish SLAM software by the data structure they operate on and generate as output.
+For simplicity, we distinguish SLAM software by the data structure they operate on and generate as output.
 
 For example, PCL SLAM is a SLAM software that operates on point clouds and generates a large PCL of the environment.
 There are exceptions, for example voxel-based SLAM often operate on voxel-representations, also producing large voxel-maps as end result, but also producing a mesh as side-product, such as Warpsense.
@@ -12,7 +13,7 @@ Then we still consider it as voxel-based SLAM and handle the mesh output as if i
 So Warpsense, for example, is a voxel-based SLAM *and* also a mesh conversion tool.
 
 
-Then the following procedures are possible to obtain a mesh from your environment using different SLAM approaches:
+Then, the following procedures are possible to obtain a mesh from your environment, using different SLAM approaches:
 
 ![Meshing](media/mesh_mapping_slam.png)
 
@@ -83,7 +84,8 @@ The results look like this:
 |:----:|:----:|
 ![PCL](media/pcl.png) | ![Mesh](media/mesh.png) | ![MeshOpti](media/mesh_opti.png) |
 
-The `lvr2_reconstruct` executable has many useful parameters that can be adjusted for different point cloud sizes or resultions or environments. The can be printed as follows:
+The `lvr2_reconstruct` executable has many useful parameters that can be adjusted for different point cloud sizes, resultions, or environments.
+The parameters can be printed as follows:
 
 ```console
 ./bin/lvr2_reconstruct --help
@@ -98,13 +100,14 @@ Some important parameters are:
 | `--ki 10` | Number of nearest neighbors used to interpolate the normals |
 | `--kd 10` | Number of nearest neighbors of each voxel corner to compute the signed distance values. |
 
-There are much more parameters that influence the way lvr2 is reconstructing surfaces from point clouds. My advise is to just test them and see what changes.
+There are more parameters that influence the way lvr2 is reconstructing surfaces from point clouds.
+My advise is to just test them and see what changes.
 
 ## Optimization
 
-After we generated a mesh using SLAM approaches, it often has a high resultion; normally exactly as high as the internal voxel representation.
-However, we can reduce the number of faces at planar regions while still describing the environment accurately. 
-This can be done using tools from various mesh editing software such as [Blender](https://www.blender.org/) or [meshlab](https://www.meshlab.net/).
+After we generated a mesh using SLAM approaches, it often has a high resolution; normally, exactly as high as the internal voxel representation.
+However, we can reduce the number of faces at planar regions, while still describing the environment accurately. 
+This can be done using tools from various mesh editing software, such as [Blender](https://www.blender.org/) or [meshlab](https://www.meshlab.net/).
 
 Or you can use the `lvr2_mesh_reduce` tool from the [lvr2](https://github.com/uos/lvr2) project as follows:
 
@@ -119,5 +122,5 @@ It reduces the number of faces by a ratio of 0.6 and writes the results to `redu
 | ![Mesh](media/mesh.png) | ![MeshOpti](media/mesh_opti.png) |
 
 
-*Warning*: For malformed meshes this tool will result in an PanicException. It's on our list of things that needed to be fixed. If you find a solution to that problem, please contact us.
+*Warning*: For malformed meshes, this tool will result in an PanicException. It's on our list of things that needed to be fixed. If you find a solution to that problem, please contact us.
 

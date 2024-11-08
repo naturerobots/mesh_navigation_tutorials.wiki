@@ -1,7 +1,7 @@
 
 # Mesh Maps: Meshes as Environmental Representation for Robotics Tasks
 
-Navigation is the task of going from A to B. Or in other words changing the state of A as long as it reaches B. It historically includes:
+Navigation is the task of going from A to B. Or, in other words, changing the state of A as long as it reaches B. It historically includes:
 
 - Knowing the state of A: Localization
 - Planning a path to B: Path Planning / Global Planning
@@ -9,16 +9,16 @@ Navigation is the task of going from A to B. Or in other words changing the stat
 
 Maps are used to achieve this.
 Your vacuum cleaner is probably using a 2D occupancy grid for localization and for planning paths to B.
-It is also possible those grids for 3D navigation by applying steepness information to them.
-However, there will always be a situation which is not representable since it is simply not possible to represent a 3D environment by a 2D map.
+It is also possible to use those grids for 3D navigation, by applying steepness information to them.
+However, there will always be a situation which is not representable, since it is simply not possible to represent a 3D environment by a 2D map.
 I promise you that I will find a situation where any "enriched" 2D map will break.
 
 Therefore, we tried to find a 3D representation for a map that is computationally efficient for all the operations we need, has a low memory footprint, and is capable of representing even challenging environments.
-For this guide we reduce the choice to three potential data structures: point clouds, voxel-based maps, triangle meshes.
+For this guide, we reduce the choice to three potential data structures: point clouds, voxel-based maps, triangle meshes.
 
 ## Memory-efficiency
 
-In the following guide we create simple but realistic examples to show how mapping is done using those three representations.
+In the following guide, we create simple but realistic examples to show how mapping is done using those three representations.
 We start by creating the following world which resembles a cross-section of a hill next to a valley.
 
 ![Alps](media/alps.png)
@@ -37,10 +37,10 @@ Representing the Alps-world's surface by a point cloud using 7 primitives, i.e. 
 ![AlpsPcl](media/alps_pcl.png)
 
 
-This representation is the most raw form of building a map from range sensor data coming from range sensors, e.g. from a LiDAR, as every point can be an unchanged range measurement.
+This representation is the most raw form of building a map from range sensor data, e.g. LiDAR, as every point can be an unchanged range measurement.
 It doesn't contain any interpolation error in between those points, since we are not interpolating inside the map itself.
 
-However, for navigation the problem is that we don't know what is between those points.
+However, for navigation, the problem is that we don't know what is between those points.
 For example there can be another world represented by the same point cloud map:
 
 | Alps 1 | Alps 2 |
@@ -54,13 +54,13 @@ Representing the Alps world's surface by a voxel-based map using 7 primitives, i
 
 ![AlpsVoxel](media/alps_voxel.png)
 
-In contrast to the point cloud map you see there are no gaps anymore; this representation describes the surface completely.
+In contrast to the point cloud map, there are no gaps anymore; this representation describes the surface completely.
 It also means we cannot generate many other worlds anymore that would result in the same map.
 On the other hand, we have to be more careful in placing such voxels, since they are interpolating the space by design.
 When we place a 10cm voxel it means 10cm of place is completly occupied by some solid material.
 So we have to measure this 10cm good enough to be sure about this.
 Imagine there was a 7cm hole, which we want to avoid since we can get stuck with our small wheels.
-If not beeing careful enough, this would be interpolated by a 10cm voxel.
+If we are not careful enough, this would be interpolated by a 10cm voxel.
 
 
 ### Meshes
@@ -76,8 +76,8 @@ Before giving any explanations: Which of the presented representation would you 
 In contrast to PCLs, and same as voxel-based maps we can describe the surface completely.
 Similar to voxel-based approaches we also have to carefully place primitives.
 An advantage over voxel-based approaches is that we can describe the world more accurately with the same number of primitives.
-You can see this by the quality the map resembles the real world.
-We can also do again the mind game of how many different worlds we could generate that would result in this map.
+You can see this quality by how the map resembles the real world.
+Also, consider how many different worlds you can come up with that would result in this map.
 Not proven, but I guess it's less than for the voxel-based data structure.
 
 

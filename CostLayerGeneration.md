@@ -22,7 +22,7 @@ All these layers are described in [mesh navigation](https://github.com/naturerob
 
 ## Initial Cost Layer Generation
 
-After generating a mesh map, you would normally have a standard mesh format such as PLY or OBJ. However, those formats turned out to be not descriptive enough to represent the layered format that we use for navigation. So we agreed on HDF5 format. Or in more detail, a certain structure within the HDF5 file ([Mesh-Tools Paper](https://kbs.informatik.uos.de/files/pdfs/ras2020_spuetz.pdf), Figure 7). 
+After generating a mesh map, you would normally have a standard mesh format such as PLY or OBJ. However, those formats turned out to be not descriptive enough to represent the layered format that we use for navigation. So we agreed on HDF5 format. Or, in more detail, a certain structure within the HDF5 file ([Mesh-Tools Paper](https://kbs.informatik.uos.de/files/pdfs/ras2020_spuetz.pdf), Figure 7). 
 
 Initially such a H5 has to be pre-generated from a standard mesh file. We use the tool `lvr2_hdf5_mesh_tool` from [lvr2](https://github.com/uos/lvr2) for that. Go the build folder of lvr2. Where this folder is located depends of the build of lvr2. If it is build inside a ROS workspace you might search for it in the respective ROS build folder. Otherwise, it is probably directly in the source folder of the lvr2 project. Once you found it, you can execute it like
 
@@ -45,7 +45,8 @@ Browsing to `mesh -> channels` gives the following list of channels that are ava
 ![HDFCompass](./media/hdfcompass2.png)
 
 
-Some of those channels are related to the mesh geometry such as `vertices` or `face_indices`. Some of them are related to certain cost layers such as `roughness` or `border`.
+Some of these channels are related to the mesh geometry, such as `vertices` or `face_indices`.
+Others are related to certain cost layers, such as `roughness` or `border`.
 
 ## Use HDF5
 
