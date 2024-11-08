@@ -2,7 +2,7 @@
 
 While navigating a robot to a target on the map, the robot's location relative to that map has to be known constantly.
 This is called localization (on a prior map).
-There are again many different approaches to that.
+There are again many approaches to that.
 Monte Carlo Localization (MCL) is well known and has proven to be exceptionally robust for 2D navigation.
 However, it is rather computationally demanding.
 In 3D, it requires carefully desgined software or special hardware to run online on the robot.

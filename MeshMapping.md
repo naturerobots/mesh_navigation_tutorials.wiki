@@ -24,12 +24,16 @@ Then, the following procedures are possible to obtain a mesh from your environme
 ### PCL SLAM
 
 
-A lot. Let's just name a few.
+This list will grow. 
 
 
 | Name | Link | MeshNav-proved? |
 |:----:|:----:|:----:|
 | Point-LIO | https://github.com/hku-mars/Point-LIO | unknown |
+| MOLA | https://github.com/MOLAorg/mola | unknown |
+| Slam6D | https://slam6d.sourceforge.io/ | Tested with high resulution Riegl scans |
+| GLIM   | https://github.com/koide3/glim | unknown |
+| Open3D | https://www.open3d.org/ | yes, [scripts](https://github.com/naturerobots/open3d_scripts) |
 
 The resulting PCL can be used to generate a mesh. See conversion tools.
 
@@ -39,6 +43,7 @@ The resulting PCL can be used to generate a mesh. See conversion tools.
 |:----|:----|:----|
 | voxblox | https://github.com/ethz-asl/voxblox | unknown | 
 | nvblox | https://github.com/nvidia-isaac/nvblox | unknown |
+| Uni-Fusion | https://github.com/Jarrome/Uni-Fusion | unknown |
 
 ### Mesh SLAM
 
@@ -55,17 +60,17 @@ The resulting PCL can be used to generate a mesh. See conversion tools.
 | Name | Link | MeshNav-proved? |
 |:----|:----|:--------|
 | PIN SLAM | https://github.com/PRBonn/PIN_SLAM | unknown. In first test, mesh was corrupted so I couldn't traverse with the lvr2 half-edge mesh. |
+| Loopy-SLAM | https://github.com/eriksandstroem/Loopy-SLAM | unknown |
 
 ### Conversion Tools
 
 It is also possible to convert certain data structures to others. Here a list:
 
-- https://github.com/uos/lvr2
-    - for example the lvr2_reconstruct executable
-- https://www.open3d.org/
-    - Some scripts: https://github.com/naturerobots/open3d_scripts
-- https://www.meshlab.net/
-
+| Name | Link | Comments | MeshNav-proved? |
+|:----|:----|:--------|:-----|
+| lvr2 | https://github.com/uos/lvr2 | `lvr2_reconstruct` executable | yes |
+| Open3D | https://www.open3d.org/ | Example Open3D scripts: [Link](https://github.com/naturerobots/open3d_scripts) | yes |
+| meshlab | https://www.meshlab.net/ |  | yes |
 
 
 #### LVR2
