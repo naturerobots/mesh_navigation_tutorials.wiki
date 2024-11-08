@@ -56,7 +56,6 @@ Representing the Alps world's surface by a voxel-based map using 7 primitives, i
 
 In contrast to the point cloud map you see there are no gaps anymore; this representation describes the surface completely.
 It also means we cannot generate many other worlds anymore that would result in the same map.
-It also means we cannot generate many other worlds anymore that would result in the same map. # TODO what does that mean?
 On the other hand, we have to be more careful in placing such voxels, since they are interpolating the space by design.
 When we place a 10cm voxel it means 10cm of place is completly occupied by some solid material.
 So we have to measure this 10cm good enough to be sure about this.
