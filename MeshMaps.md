@@ -85,11 +85,14 @@ Not proven, but I guess it's less than for the voxel-based data structure.
 ## Accuracy
 
 The more primitives you "invest", the more accurate a PCL can describe the measured world.
+
 Voxel-based maps accuracy are bound to the minimum voxel size.
 Normally you choose the voxel resolution application-dependent.
 The best way of getting the feeling for that is playing Minecraft.
-Using triangle meshes on the other hand, we can describe planar regions by only a few triangles, e.g. a flat rectangular wall can be described by two triangles.
-But we can also describe certain objects in greater detail.
+
+With triangle meshes, we can make use of their inherent adaptive resolution:
+We can represent planar regions with only a few triangles, and a flat rectangular wall with only two triangles.
+But for objects or areas with greater detail, we can choose to invest more triangles in order to describe them more accurately.
 
 
 ## Traversal Properties
