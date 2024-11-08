@@ -263,6 +263,9 @@ The MbfGoalActions rviz plugin contains a very tiny state machine that performs 
 * get a path to that pose
 * execute that path
 
+For your own application you may want to integrate mesh navigation into your own deliberation (state machine / behavior tree).
+The following guide explains that: [Link](./Deliberation.md).
+
 
 ### Dynamic Reconfigure
 
