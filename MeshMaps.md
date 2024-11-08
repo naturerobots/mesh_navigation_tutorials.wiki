@@ -101,7 +101,7 @@ You can traverse PCLs with some effort.
 Let's say we want to compute the curvature at a point based on its k-nearest neighbors.
 Without any prior computation we would first have to figure out all pairwise distances, second sort the points by distance.
 A smarter option is to construct an additional search structure, e.g. a kd-tree, to accelerate spatial searches.
-Even after those "smart" changes, the runtimes will be not feasible on any robots hardware.
+Even after those "smart" changes, the runtime will be not feasible on any robot's hardware.
 Or in simpler words: When you start to compute the curvature properties for each point of your PCL you will not be able to compute something else during that time.
 And do not forget: For the additional acceleration structure additional RAM is required.
 The third option would be to precompute a certain neighborhood for each point.
@@ -109,15 +109,15 @@ Dependent on the neighborhood size, the required RAM increases exponentially.
 For the worst-case formula search for "fully-connected graph".
 In simpler words: If you want to use your RAM for something else, don't do that.
 
-Given a voxel-based map you can traverse over the neighborhood just by increasing spatial indices which has a constant runtime or in big-O notation: $O(1)$.
+Given a voxel-based map, you can traverse over the neighborhood just by increasing spatial indices, which have a constant runtime or in big-O notation: $O(1)$.
 And that is possible without any additional search structure on top of it.
 
-Given the same resoltion/density, triangle meshes have the same optimal runtime properties as voxel-based maps for neighborhood traversal.
+Given the same resolution/density, triangle meshes have the same optimal runtime properties as voxel-based maps for neighborhood traversal.
 However, since in triangle meshes one can skip larger distances over flat regions, you can traverse larger distance in less number of operations.
 
 ## Simplicity
 
-PCL maps are simpler to handle than voxel-based maps which are simpler to handle than mesh maps.
+PCL maps are simpler to handle than voxel-based maps, which are simpler to handle than mesh maps.
 To handle mesh maps effectively, more knowledge is required.
 Or in other words, it is easier to handle meshes wrong.
 
@@ -130,7 +130,7 @@ Using triangle meshes we gain more potential advantages:
 
 # How to generate maps?
 
-Building such maps can be done by many different precedures ranging from hand-modelling, e.g. using CAD programs, to more automatic approaches such as simultaneous localization and mapping (SLAM), photogrammetry, bundle adjustment, ....
+Building such maps can be done by many different procedures ranging from hand-modeling, e.g. using CAD programs, to more automatic approaches such as simultaneous localization and mapping (SLAM), photogrammetry, bundle adjustment, ....
 The next guides give a brief overview how we use software from those categories.
 However, all methods are very interesting and I strongly recommend to gain deeper knowledge of the actual implementations and the related math.
 

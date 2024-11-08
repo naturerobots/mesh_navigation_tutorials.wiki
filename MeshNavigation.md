@@ -146,7 +146,7 @@ mesh_controller:
   lin_vel_factor: 1.0
 ```
 
-In general, they are described the exact same way you would do it for the 2d costmap navigation implementation of Move Base Flex.
+In general, they are described in the exact same way you would do it for the 2d costmap navigation implementation of Move Base Flex.
 The only difference is that now we are only allowed to load planners and controllers that can handle to move the robot over a triangle mesh's surface.
 
 
@@ -154,8 +154,8 @@ The `planners` list contains the planners names, the `controllers` list contains
 All names in `planners` and `controllers` point to certain key-value pairs in the parameter file.
 In this example one mesh planner of type `cvp_mesh_planner/CVPMeshPlanner` is loaded and one controller of type `mesh_controller/MeshController` is used.
 
-One core feature that of MBF is to let the user switch different planner or controller at runtime.
-For example, we want to switch the robot's driving mode from a risky behavior to more careful behavior dependent on a certain situation.
+One core feature that of MBF is to let the user switch different planners and controllers at runtime.
+For example, we might want to switch the robot's driving mode from a risky behavior to a more careful behavior for certain situations.
 This can be simply achieved by renaming the existing controller and giving them different parameters as follows:
 
 ```yaml
@@ -177,7 +177,7 @@ mesh_controller_risky:
   lin_vel_factor: 10.0
 ```
 
-You can then use e.g. a behavior tree to select a pre-parameterized controller depending on the situation.
+You can then use e.g. a behavior tree to select a pre-parameterized controller, depending on the situation.
 
 ### Mesh Map
 
@@ -226,7 +226,7 @@ Our `my_layered_mesh_map.h5` has only one mesh group, as you can see by inspecti
 
 (raw is not a mesh group).
 
-You can use this feature to store many layered meshes in one file. This can for example get useful for large-scale environments where you have to start to split your map into chunks.
+You can use this feature to store many layered meshes in one file. This can become useful, for example, for large-scale environments where you have to start to split your map into chunks.
 
 `layers` is a list of all the used layer keys. This parameter is mainly existing because in ROS 2 it is harder to get all the keys of a yaml map.
 This list also defines the order a cost-layer is computed.
@@ -238,7 +238,7 @@ You can find an explanation on the specific parameters for each cost layer in th
 
 ## Tutorials
 
-To quickly get a feeling what these parameters are doing and how changing them influences the robots behavior we recommend to start the examples from the [`mesh_navigation_tutorials`](https://github.com/naturerobots/mesh_navigation_tutorials).
+To quickly get a feeling what these parameters are doing and how changing them influences the robots behavior, we recommend to start the examples from the [`mesh_navigation_tutorials`](https://github.com/naturerobots/mesh_navigation_tutorials).
 
 
 ```console
