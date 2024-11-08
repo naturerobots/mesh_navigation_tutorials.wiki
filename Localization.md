@@ -5,7 +5,7 @@ This is called localization (on a prior map).
 There are again many approaches to that.
 Monte Carlo Localization (MCL) is well known and has proven to be exceptionally robust for 2D navigation.
 However, it is rather computationally demanding.
-In 3D, it requires carefully desgined software or special hardware to run online on the robot.
+In 3D, it requires carefully designed software or special hardware to run online on the robot.
 Therefore, implementations of 3D MCL are rarely seen right now.
 
 However, other computationally more lightweight approaches exist.

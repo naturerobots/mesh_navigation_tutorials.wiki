@@ -24,13 +24,13 @@ All these layers are described in [mesh navigation](https://github.com/naturerob
 
 After generating a mesh map, you would normally have a standard mesh format such as PLY or OBJ. However, those formats turned out to be not descriptive enough to represent the layered format that we use for navigation. So we agreed on HDF5 format. Or, in more detail, a certain structure within the HDF5 file ([Mesh-Tools Paper](https://kbs.informatik.uos.de/files/pdfs/ras2020_spuetz.pdf), Figure 7). 
 
-Initially such a H5 has to be pre-generated from a standard mesh file. We use the tool `lvr2_hdf5_mesh_tool` from [lvr2](https://github.com/uos/lvr2) for that. Go the build folder of lvr2. Where this folder is located depends of the build of lvr2. If it is build inside a ROS workspace you might search for it in the respective ROS build folder. Otherwise, it is probably directly in the source folder of the lvr2 project. Once you found it, you can execute it like
+Initially such a HDF5 has to be pre-generated from a standard mesh file. We use the tool `lvr2_hdf5_mesh_tool` from [lvr2](https://github.com/uos/lvr2) for that. Go the build folder of lvr2. Where this folder is located depends on the build of lvr2. If it is build inside a ROS workspace you might search for it in the respective ROS build folder. Otherwise, it is probably directly in the source folder of the lvr2 project. Once you found it, you can execute it like
 
 ```console
 ./lvr2_hdf5_mesh_tool -i my_mesh_map.ply -o my_layered_mesh_map.h5
 ```
 
-this file converts a standard mesh format into a HDF5 file and additionally pre-computes some of the implemented cost layers of the mesh navigation package. The contents of the generated `my_layered_mesh_map.h5` can also be inspected by using e.g. `HDFCompass`:
+This file converts a standard mesh format into a HDF5 file and additionally pre-computes some implemented cost layers of the mesh navigation package. The contents of the generated `my_layered_mesh_map.h5` can also be inspected by using e.g. `HDFCompass`:
 
 ```console
 HDFCompass my_layered_mesh_map.h5
