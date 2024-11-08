@@ -100,19 +100,19 @@ planner_patience: 10.0
 planner_max_retries: 2
 ```
 
-The frame `global_frame` gives the frame where the map is located in.
-The frame `robot_frame` describes the frame of the robot base.
+The parameter `global_frame` sets the frame where the map is located in.
+The parameter `robot_frame` sets the frame of the robot base.
 A [localization](./Localization.md) estimates the connection between the `global_frame` and the `robot_frame`, so make sure you have one running.
 You can check this by visualizing the tf-tree and searching for a path from the `global_frame` to the `robot_frame`. 
 
 `odom_topic` points to a topic where an odometry estimation of your robot is published to.
 The published messages have to be of type `nav_msgs/Odometry`.
-This `odom_topic` may provide motion parameter in higher frequency and is internally used to extrapolate from the last map localization.
+This `odom_topic` may provide motion information in higher frequency and is internally used to extrapolate from the last map localization.
 This becomes especially relevant if you have a low frequency localization in your map as it ensures short state estimation cycles for the controller.
 
 In reality, state estimation errors are propagated to the controller, as it relies on it.
-In worst case, the localization relative to the map is completely lost, which causes the whole navigation to fail. 
-In the [tutorials](https://github.com/naturerobots/mesh_navigation_tutorials), however, the localization is perfect by default as it is provided by the Gazebo simulation.
+In the worst case, the localization relative to the map is completely lost, which causes the whole navigation to fail. 
+For the [tutorials](https://github.com/naturerobots/mesh_navigation_tutorials), however, the localization is perfect by default as it is provided by the Gazebo simulation.
 This helps to develop planning or controlling strategies since we don't inherit errors from the localization system.
 This means, if our newly developed planner or controller fails, we can be sure it's our fault.
 However, in order to check whether our newly developed planner or controller really works reliably, we must also take possible localization errors into account.
@@ -122,9 +122,6 @@ Some of them are described here: [Link](./Localization).
 
 The other parameters are related to [Move Base Flex](https://github.com/naturerobots/move_base_flex).
 If you need more information about them, we refer to MBFs documentation.
-
-
-
 
 
 ### Mesh Planners and Controllers
@@ -146,8 +143,8 @@ mesh_controller:
   lin_vel_factor: 1.0
 ```
 
-In general, they are described in the exact same way you would do it for the 2d costmap navigation implementation of Move Base Flex.
-The only difference is that now we are only allowed to load planners and controllers that can handle to move the robot over a triangle mesh's surface.
+In general, they are described in the exact same way you would do it for the 2d costmap navigation implementation of Move Base Flex - which is currently not existing for ROS 2, however you can orient at ROS 1 examples.
+The only difference for mesh navigation is that we are only allowed to load planners and controllers that can handle to move the robot over a triangle mesh's surface.
 
 
 The `planners` list contains the planners names, the `controllers` list contains the controllers names.
