@@ -33,7 +33,7 @@ Explanations:
 
 Guides:
 1. [Mesh Mapping](./MeshMapping)
-2. [Cost Layers Generation](./CostLayerGeneration.md)
+2. [Cost Layers Generation](./CostLayerGeneration)
 3. [Localization](./Localization)
 4. [Mesh Navigation](./MeshNavigation)
 5. [Deliberation](./Deliberation.md)
