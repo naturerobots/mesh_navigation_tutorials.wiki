@@ -7,7 +7,7 @@ Others generate meshes directly, which makes it faster, but also harder to figur
 Most of those strategies consist of a simultaneous localization and mapping (SLAM) software somewhere in the chain.
 For simplicity, we distinguish SLAM software by the data structure they operate on and generate as output.
 
-For example, PCL SLAM is a SLAM software that operates on point clouds and generates a large PCL of the environment.
+For example, point cloud (PCD) SLAM is a SLAM software that operates on point clouds and generates a large PCD of the environment.
 There are exceptions, for example voxel-based SLAM often operate on voxel-representations, also producing large voxel-maps as end result, but also producing a mesh as side-product, such as Warpsense.
 Then we still consider it as voxel-based SLAM and handle the mesh output as if it was before converted from a voxel-based representation to a mesh. 
 So Warpsense, for example, is a voxel-based SLAM *and* also a mesh conversion tool.
@@ -21,7 +21,7 @@ Then, the following procedures are possible to obtain a mesh from your environme
 ## List of Helpful Open-Source Software
 
 
-### PCL SLAM
+### PCD SLAM
 
 
 This list will grow. 
@@ -35,7 +35,7 @@ This list will grow.
 | GLIM   | https://github.com/koide3/glim | unknown |
 | Open3D | https://www.open3d.org/ | yes, [scripts](https://github.com/naturerobots/open3d_scripts) |
 
-The resulting PCL can be used to generate a mesh. See conversion tools.
+The resulting PCD can be used to generate a mesh. See conversion tools.
 
 ### Voxel-based SLAM
 
@@ -78,16 +78,16 @@ It is also possible to convert certain data structures to others. Here a list:
 The [lvr2](https://github.com/uos/lvr2) project has a tool to reconstruct meshes from unordered point clouds:
 
 ```console
-./bin/lvr2_reconstruct input_pcl.ply
+./bin/lvr2_reconstruct input_pcd.ply
 ```
 
-It uses the Marching Cubes algorithm to reconstruct a mesh from the `input_pcl.ply` and writes the resulting mesh to `triangle_mesh.ply`.
+It uses the Marching Cubes algorithm to reconstruct a mesh from the `input_pcd.ply` and writes the resulting mesh to `triangle_mesh.ply`.
 
 The results look like this:
 
 | Point Cloud  | Triangle Mesh  |
 |:----:|:----:|
-![PCL](media/pcl.png) | ![Mesh](media/mesh.png) | ![MeshOpti](media/mesh_opti.png) |
+![PCD](media/pcd.png) | ![Mesh](media/mesh.png) | ![MeshOpti](media/mesh_opti.png) |
 
 The `lvr2_reconstruct` executable has many useful parameters that can be adjusted for different point cloud sizes, resultions, or environments.
 The parameters can be printed as follows:
@@ -101,7 +101,7 @@ Some important parameters are:
 |  Parameter  |  Description  |
 |:-------|:---|
 | `-v 0.2`   |  Voxelsize for the Marching Cubes algorithm. Has to be set to the smallest possible triangle resolution you want to have. |
-| `--kn 5` | Number of nearest neighbors used for PCL normal computation. This depends on the PCL density and other environmental factors. |
+| `--kn 5` | Number of nearest neighbors used for PCD normal computation. This depends on the PCD density and other environmental factors. |
 | `--ki 10` | Number of nearest neighbors used to interpolate the normals |
 | `--kd 10` | Number of nearest neighbors of each voxel corner to compute the signed distance values. |
 

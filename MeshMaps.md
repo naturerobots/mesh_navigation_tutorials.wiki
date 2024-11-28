@@ -29,12 +29,12 @@ A primitive of a
 - voxel-based map is a voxel or in 2D a square.
 - triangle mesh is a triangle or in 2D a line.
 
-### PCL
+### PCD
 
 Representing the Alps-world's surface by a point cloud using 7 primitives, i.e. points, could result in the following map:
 
 
-![AlpsPcl](media/alps_pcl.png)
+![AlpsPcd](media/alps_pcd.png)
 
 
 This representation is the most raw form of building a map from range sensor data, e.g. LiDAR, as every point can be an unchanged range measurement.
@@ -45,7 +45,7 @@ For example there can be another world represented by the same point cloud map:
 
 | Alps 1 | Alps 2 |
 |:--:|:--:|
-| ![AlpsPcl](media/alps_pcl.png) | ![AlpsPcl](media/alps_pcl_2.png) |
+| ![AlpsPcd](media/alps_pcd.png) | ![AlpsPcd](media/alps_pcd_2.png) |
 
 
 ### Voxel-based
@@ -73,7 +73,7 @@ Representing the Alps world's surface by a triangle mesh using 7 primitives, i.e
 
 Before giving any explanations: Which of the presented representation would you chose?
 
-In contrast to PCLs, and same as voxel-based maps we can describe the surface completely.
+In contrast to PCDs, and same as voxel-based maps we can describe the surface completely.
 Similar to voxel-based approaches we also have to carefully place primitives.
 An advantage over voxel-based approaches is that we can describe the world more accurately with the same number of primitives.
 You can see this quality by how the map resembles the real world.
@@ -84,7 +84,7 @@ Not proven, but I guess it's less than for the voxel-based data structure.
 
 ## Accuracy
 
-The more primitives you "invest", the more accurate a PCL can describe the measured world.
+The more primitives you "invest", the more accurate a PCD can describe the measured world.
 
 Voxel-based maps accuracy are bound to the minimum voxel size.
 Normally you choose the voxel resolution application-dependent.
@@ -97,12 +97,12 @@ But for objects or areas with greater detail, we can choose to invest more trian
 
 ## Traversal Properties
 
-You can traverse PCLs with some effort.
+You can traverse PCDs with some effort.
 Let's say we want to compute the curvature at a point based on its k-nearest neighbors.
 Without any prior computation we would first have to figure out all pairwise distances, second sort the points by distance.
 A smarter option is to construct an additional search structure, e.g. a kd-tree, to accelerate spatial searches.
 Even after those "smart" changes, the runtime will be not feasible on any robot's hardware.
-Or in simpler words: When you start to compute the curvature properties for each point of your PCL you will not be able to compute something else during that time.
+Or in simpler words: When you start to compute the curvature properties for each point of your PCD you will not be able to compute something else during that time.
 And do not forget: For the additional acceleration structure additional RAM is required.
 The third option would be to precompute a certain neighborhood for each point.
 Dependent on the neighborhood size, the required RAM increases exponentially.
@@ -117,7 +117,7 @@ However, since in triangle meshes one can skip larger distances over flat region
 
 ## Simplicity
 
-PCL maps are simpler to handle than voxel-based maps, which are simpler to handle than mesh maps.
+PCD maps are simpler to handle than voxel-based maps, which are simpler to handle than mesh maps.
 To handle mesh maps effectively, more knowledge is required.
 Or in other words, it is easier to handle meshes wrong.
 

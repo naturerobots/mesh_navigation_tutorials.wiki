@@ -16,13 +16,13 @@ It assumes that the robot pose is roughly known in advance.
 
 ## Localization in other maps
 
-### PCLs
+### Point Cloud Maps
 
-You can use a PCL map that is accurately aligned to the mesh as alternative map representation to do localization. The PCL typically comes from:
+You can use a point cloud (PCD) map that is accurately aligned to the mesh as alternative map representation to do localization. The PCD typically comes from:
 - Sampling the mesh, using tools like [CloudCompare](https://www.danielgm.net/cc/)
-- Using the PCL from a PCL SLAM approach before it was converted to a mesh
+- Using the PCD from a PCD SLAM approach before it was converted to a mesh
 
-Here is a list of some software packages for localization on such prior PCL maps:
+Here is a list of some software packages for localization on such prior PCD maps:
 
 | Name | Code |
 |:----:|:----:|
@@ -30,11 +30,11 @@ Here is a list of some software packages for localization on such prior PCL maps
 | lidar_localization_ros2 | https://github.com/rsasaki0109/lidar_localization_ros2 |
 
 
-In addition, many of the recently developed PCL SLAM packages have a localization-only mode that can be used to compute the required localization.
+In addition, many of the recently developed PCD SLAM packages have a localization-only mode that can be used to compute the required localization.
 
 But beware: Using this approach for large-scale maps could cause your RAM to suffer.
 
-### Voxel-based
+### Voxel Maps
 
 If a voxel-based representation is still available you can use one of the following map-based localization approaches:
 
